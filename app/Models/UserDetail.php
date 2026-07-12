@@ -27,15 +27,7 @@ class UserDetail extends Model
         'birth_street',
         'birthday',
         'man7_history',
-        'address_country',
-        'address_city',
-        'address_street',
-        'shipping_country',
-        'shipping_city',
-        'shipping_street',
-        'identity_front',
-        'identity_back',
-        'healthDoc',
+
     ];
     protected $casts = [
         'userId' => 'string',

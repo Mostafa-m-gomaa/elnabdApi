@@ -42,7 +42,7 @@ class MarketController extends Controller
             $sideNumbers = 'left_children';
             $direction='left';
         }
-        if($creator->total_points<880000){
+        if($creator->total_points<6600){
             return response()->json(['status' => 'faild', 'msg' => 'رصيدك غير كافي لشراء المنتج'], 400);
         }
         //begin transaction
@@ -58,7 +58,7 @@ class MarketController extends Controller
         'bocket_password'=> Hash::make($request->national_number),
         'parent'=>Auth::id(), //parent of this child
         'level'=>$level,
-        'product_id'=>$request->product_id
+        
         ]);
         //store user deatils
         $flag=$this->storeUserDetails($request,$user->id);
@@ -69,7 +69,7 @@ class MarketController extends Controller
         }
         $creator->$side=$user->id;
         $creator->$sideNumbers+=1;
-        $creator->total_points-=880000;
+        $creator->total_points-=6600;
         $creator->total_work+=1;
         $creator->save();
         //save creator and child in allsigned
@@ -102,20 +102,6 @@ class MarketController extends Controller
 try {
         $currentDate = date('Y-m-d');
 
-        $identity = $request->file('identity_front');
-        $identityImageName = $currentDate . '_' . uniqid() . '.' . $identity->getClientOriginalExtension();
-        $identity->storeAs('public/identities_front', $identityImageName);
-        $identityImagePath = 'identities_front/' . $identityImageName;
-
-        $identity2 = $request->file('identity_back');
-        $identityImageName2 = $currentDate . '_' . uniqid() . '.' . $identity2->getClientOriginalExtension();
-        $identity2->storeAs('public/identities_back', $identityImageName2);
-        $identityImagePath2 = 'identities_back/' . $identityImageName2;
-
-        $healthDoc = $request->file('healthDoc');
-        $healthImageName = $currentDate . '_' . uniqid() . '.' . $healthDoc->getClientOriginalExtension();
-        $healthDoc->storeAs('public/healthDocs', $identityImageName);
-        $healthImagePath = 'healthDocs/' . $healthImageName;
 
         $userDatails = UserDetail::create([
             'user_id' => $userId,
@@ -130,16 +116,6 @@ try {
             'birth_street' => $request->birth_street,
             'birthday' => $request->birthday,
             'man7_history' => $request->man7_history,
-            'address_country' => $request->address_country,
-            'address_city' => $request->address_city,
-            'address_street' => $request->address_street,
-
-            'shipping_country' => $request->shipping_country,
-            'shipping_city' => $request->shipping_city,
-            'shipping_street' => $request->shipping_street,
-            'identity_front' => $identityImagePath,
-            'identity_back' => $identityImagePath2,
-            'healthDoc'=>$healthImagePath
         ]);
 
 
@@ -277,8 +253,7 @@ try {
             $updateFields = [
                 'gender', 'phone', 'inheritor', 'national_number', 'qid', 'amana',
                 'birth_country', 'birth_city', 'birth_street', 'birthday', 'man7_history',
-                'address_country', 'address_city', 'address_street', 'shipping_country',
-                'shipping_city', 'shipping_street',
+                
             ];
             $hasUpdateFields = array_intersect(array_keys($request->all()), $updateFields);
 

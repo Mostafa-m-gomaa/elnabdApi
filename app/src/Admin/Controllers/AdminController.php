@@ -175,10 +175,10 @@ class AdminController
                         $this->chargeAdminAcc($profitableChildren-32);
                         $profitableChildren=32;
                     }
-                    $user->total_points += $profitableChildren * 2 * 40000;
+                    $user->total_points += $profitableChildren * 2 * 250;
                     $user->save();
 
-                    $this->handleProfitsTransaction($user, $profitableChildren * 2 * 40000);
+                    $this->handleProfitsTransaction($user, $profitableChildren * 2 * 250);
                 }
             });
         }
@@ -189,9 +189,9 @@ class AdminController
     public function chargeAdminAcc($children)
     {
         $admin = User::where('id','WO100001')->first();
-        $admin->total_points+=$children*2*40000;
+        $admin->total_points+=$children*2*250;
         $admin->save();
-        $this->handleProfitsTransaction($admin, $children * 2 * 40000);
+        $this->handleProfitsTransaction($admin, $children * 2 * 250);
         return true;
     }
 //--------------------------------------------------------------------------------------------------------------------------//

@@ -23,7 +23,7 @@ class User extends Authenticatable implements JWTSubject
 
         self::creating(function ($model) {
             $usersCount = User::count() + 100001; // Get the current number of users and add 100000 to it
-            $model->id = 'WO' . $usersCount;
+            $model->id = 'WN' . $usersCount;
         });
     }
 

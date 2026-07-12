@@ -74,7 +74,7 @@ Route::prefix('admin')->middleware(['verifyJwt','isAuthorized'])->controller(Adm
     Route::get('getPunishedUsers','getPunishedUsers');
 
     Route::get('checkSiteAvailability','checkSiteAvailability'); 
-    Route::put('changeUserPassword/{us  erId}','changeUserPassword');
+    Route::put('changeUserPassword/{userId}','changeUserPassword');
 
     Route::put('changeUserBocketPassword/{userId}','changeUserBocketPassword');
     
@@ -101,13 +101,13 @@ Route::prefix('transactions')->middleware(['verifyJwt','isAdmin'])->controller(T
 //----------------------------------------------------------------------------------------------------------------------//
 Route::prefix('news')->middleware(['verifyJwt','isAuthorized'])->controller(NewController::class)->group(function (){
     Route::post('/','storeNew');
-    Route::get('/','getall');
+Route::get('/', 'getall')->withoutMiddleware(['verifyJwt','isAuthorized']);
     Route::delete('/{id}','deleteNew');
 });
 //----------------------------------------------------------------------------------------------------------------------//
 Route::prefix('events')->middleware(['verifyJwt','isAuthorized'])->controller(EventController::class)->group(function (){
     Route::post('/','create');
-    Route::get('/','getall');
+Route::get('/', 'getall')->withoutMiddleware(['verifyJwt','isAuthorized']);
     Route::delete('/{id}','delete');
 });
 

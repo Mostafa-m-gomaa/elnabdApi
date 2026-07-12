@@ -42,23 +42,14 @@ class createUserRequest extends ApiRequest
             'm_day' => 'required|string',
             'm_month' => 'required|string',
             'm_year' => 'required|string',
-            'address_country' => 'required|string',
-            'address_city' => 'required|string',
-            'address_street' => 'required|string',
-            'shipping_country' => 'required|string',
-            'shipping_city' => 'required|string',
-            'shipping_street' => 'required|string',
-            'identity_front' =>'required|image',
-            'identity_back' =>'required|image',
-            'healthDoc'=>'required|image',
-            'product_id'=>'required|exists:products,id'
+
+      
         ];
     }
     public function messages()
     {
         return [
-            'product_id.required' => 'You should select a product.',
-            'product_id.exists' => 'product not found',
+           
         ];
     }
 
